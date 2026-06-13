@@ -4,10 +4,10 @@
 %===============================================================================
 % Package options
 %===============================================================================
-% bibtex: loads bibtex
-\newif\if@bibtex\@bibtexfalse
-\DeclareOption{bibtex}{
-  \@bibtextrue
+% bib: loads biblatex with biber backend
+\newif\if@bib\@bibfalse
+\DeclareOption{bib}{
+  \@bibtrue
 }
 
 % apa: sets bibtex style from numeric (default) to apa
@@ -26,6 +26,12 @@
 \newif\if@sansserif\@sansseriffalse
 \DeclareOption{sansserif}{
   \@sansseriftrue
+}
+
+% todonotes: loads todonotes
+\newif\if@todonotes\@todonotesfalse
+\DeclareOption{todonotes}{
+  \@todonotestrue
 }
 
 % Julia code environment
@@ -64,10 +70,10 @@
 % a wide range of languages. https://ctan.org/pkg/babel?lang=en
 \RequirePackage[ngerman, american]{babel}
 
-\usepackage{amssymb}
+\RequirePackage{amssymb}
 
 % For mathscr letters
-\usepackage{mathrsfs}
+\RequirePackage{mathrsfs}
 
 % Mathtools provides a series of packages designed to enhance the appearance of
 % documents containing a lot of mathematics. The main backbone is amsmath [...]
@@ -92,7 +98,9 @@
 
 % The todonotes package allows you to insert to–do items in your document.
 % http://tug.ctan.org/macros/latex/contrib/todonotes/todonotes.pdf
-\RequirePackage[textsize=footnotesize]{todonotes}
+\if@todonotes
+  \RequirePackage[textsize=footnotesize]{todonotes}
+\fi
 
 % The package facilitates the kind of theorem setup typically needed in American
 % Mathematical Society publications. https://ctan.org/pkg/amsthm?lang=en
@@ -261,7 +269,7 @@
 % Bibtex
 % Note: the biblatex-apa style needs a recent TeXLive (2023).
 %===============================================================================
-\if@bibtex
+\if@bib
 
   \if@apa
     \RequirePackage[backend=biber,style=apa,autocite=inline]{biblatex}
@@ -273,9 +281,9 @@
 
   \renewcommand*{\bibfont}{\footnotesize}
 
-  \AtEndDocument{
-    \printbibliography
-  }
+  %\AtEndDocument{
+  %  \printbibliography
+  %}
 
 \fi
 

@@ -16,13 +16,13 @@ Hello.
 \end{document}
 ```
 
-The basic packages that are loaded (in this order) are: inputenc with utf8, mmap, fontenc, babel, amssumb, mathrsfs, mathtools, url, tikz-cd, microtype, todonotes, amsthm, hyperref, aliascnt, csquotes. 
+The basic packages that are loaded (in this order) are: inputenc with utf8, mmap, fontenc, babel, amssymb, mathrsfs, mathtools, url, tikz-cd, microtype, amsthm, hyperref, aliascnt, csquotes. 
 
 I had some initial issues with this because the ordering of some of the packages is important. 
 
 I have added a command `\Autoref{}` which for Theorems, Lemmas, etc. automatically includes this prefix, e.g. if `theo` is some label of a theorem environment then `\Autoref{theo}` typesets `Theorem \ref{theo}`. I find this useful if one later on decides that a Lemma is a Proposition etc. This avoids re-editing.
 
-I have added a command to nicely typeset categories: `\cat{mod}{A}{B}` typsets A-B-Bimodules, `\cat{mod}{A}` is left A-modules, and `\cat{mod}{}{B}` is right B-modules.
+I have added a command to nicely typeset categories: `\cat{mod}{A}{B}` typesets A-Mod-B, `\cat{mod}{A}` is A-Mod, and `\cat{mod}{}{B}` is Mod-B.
 
 Bibtex will use the file references.bib but you can add your own files using `\addbibresource{myfile.bib}`. I recommend to use one reference file per document and keep this in the document folder to ensure that everything will compile fine also in the future.
 
@@ -30,10 +30,11 @@ This package compiles fine with the arXiv (add the ulthiel.sty as additional fil
 
 The following options can be set as package options:
 
-* bibtex: load bibtex
+* bib: load biblatex with biber backend
 * apa: sets APA reference style (needs a "recent" TexLive: 2023)
 * german: sets babel language to ngerman
-* sasserif: selects a sansserif font
+* sanserif: selects a sansserif font
+* todonotes: loads todonotes
 * julia: adds code to nicely typeset Julia code environments
 
 ## Latex Workflow
