@@ -68,7 +68,12 @@
 
 % This package manages culturally-determined typographical (and other) rules for
 % a wide range of languages. https://ctan.org/pkg/babel?lang=en
-\RequirePackage[ngerman, american]{babel}
+% Load German only when requested; English documents need no ngerman files.
+\if@german
+  \RequirePackage[american, ngerman]{babel}
+\else
+  \RequirePackage[american]{babel}
+\fi
 
 \RequirePackage{amssymb}
 
