@@ -32,6 +32,7 @@ The following options can be set as package options:
 
 * bib: load biblatex with biber backend
 * apa: sets APA reference style (needs a "recent" TexLive: 2023)
+* alpha: sets alphabetic reference style as in amsalpha, e.g. [EGNO15]
 * german: sets babel language to ngerman
 * sanserif: selects a sansserif font
 * todonotes: loads todonotes

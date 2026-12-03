@@ -16,6 +16,13 @@
   \@apatrue
 }
 
+% alpha: sets bibtex style from numeric (default) to alphabetic labels as in
+% amsalpha, e.g. [EGNO15]; \textcite gives the author names with the label
+\newif\if@alpha\@alphafalse
+\DeclareOption{alpha}{
+  \@alphatrue
+}
+
 % ger: sets German language
 \newif\if@german\@germanfalse
 \DeclareOption{german}{
@@ -273,6 +280,18 @@
 
   \if@apa
     \RequirePackage[backend=biber,style=apa,autocite=inline]{biblatex}
+  \else\if@alpha
+    \RequirePackage[
+      backend=biber,
+      style=alphabetic,
+      autocite=inline,
+      isbn=false,
+      maxbibnames=99,
+      maxcitenames=3,
+      minalphanames=3,
+      maxalphanames=4
+    ]{biblatex}
+    \renewcommand*{\multicitedelim}{\addcomma\space}
   \else
     \RequirePackage[
       backend=biber,
@@ -284,7 +303,7 @@
       maxnames=99,
       maxcitenames=99
     ]{biblatex}
-  \fi
+  \fi\fi
 
   % Suppress DOI resolver URLs when a DOI is already present.
   \DeclareSourcemap{
